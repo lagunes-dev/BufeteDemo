@@ -1,0 +1,2809 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Propuesta visual minimalista y profesional para Bufete GP." />
+  <meta name="theme-color" content="#0c1712" />
+  <title>Bufete GP · Asesoría jurídica</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #142019;
+      --ink-soft: #526058;
+      --paper: #f5f1e9;
+      --paper-2: #ece6dc;
+      --white: #fffdf8;
+      --forest: #0c1712;
+      --forest-2: #13261d;
+      --gold: #b89660;
+      --gold-soft: #d7c198;
+      --line: rgba(20, 32, 25, 0.14);
+      --line-light: rgba(255, 255, 255, 0.16);
+      --shadow-sm: 0 12px 32px rgba(12, 23, 18, 0.08);
+      --shadow-lg: 0 32px 90px rgba(5, 14, 10, 0.24);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: clip;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+      text-rendering: optimizeLegibility;
+    }
+
+    body.menu-open { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { color: inherit; }
+    img, svg { display: block; max-width: 100%; }
+
+    .container {
+      width: min(var(--container), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .serif {
+      font-family: "Libre Caslon Display", Georgia, "Times New Roman", serif;
+      font-weight: 400;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0;
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .section {
+      padding-block: clamp(76px, 9vw, 128px);
+    }
+
+    .section-title {
+      max-width: 780px;
+      margin: 18px 0 0;
+      font-size: clamp(2.55rem, 5.3vw, 5.1rem);
+      line-height: 0.99;
+      letter-spacing: -0.045em;
+    }
+
+    .section-copy {
+      max-width: 620px;
+      margin: 22px 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(1rem, 1.6vw, 1.12rem);
+    }
+
+    /* Liquid glass: used selectively so the site stays sober. */
+    .glass {
+      --gx: 24%;
+      --gy: 16%;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.05) 44%, rgba(255,255,255,.025)),
+        rgba(13, 30, 22, 0.31);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.22),
+        inset 1px 0 0 rgba(255,255,255,.07),
+        inset 0 -1px 0 rgba(0,0,0,.12),
+        0 16px 46px rgba(0,0,0,.16);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+
+    .glass::before {
+      position: absolute;
+      z-index: -1;
+      inset: -1px;
+      content: "";
+      pointer-events: none;
+      background:
+        radial-gradient(circle 260px at var(--gx) var(--gy), rgba(255,255,255,.34), rgba(255,255,255,.10) 27%, transparent 61%),
+        radial-gradient(circle 190px at calc(var(--gx) + 28%) calc(var(--gy) + 34%), rgba(214,190,148,.16), transparent 66%);
+      opacity: .86;
+      transition: opacity .25s ease;
+    }
+
+    .glass::after {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.16), transparent 27% 74%, rgba(255,255,255,.055));
+      mix-blend-mode: screen;
+    }
+
+    .glass-light {
+      color: var(--ink);
+      border-color: rgba(255,255,255,.62);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.69), rgba(255,255,255,.28) 45%, rgba(255,255,255,.16)),
+        rgba(245, 241, 233, .44);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.88),
+        inset 1px 0 0 rgba(255,255,255,.4),
+        inset 0 -1px 0 rgba(20,32,25,.08),
+        0 24px 70px rgba(12,23,18,.13);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      backdrop-filter: blur(24px) saturate(150%);
+    }
+
+    .glass-light::before {
+      background:
+        radial-gradient(circle 250px at var(--gx) var(--gy), rgba(255,255,255,.94), rgba(255,255,255,.23) 30%, transparent 64%),
+        radial-gradient(circle 180px at calc(var(--gx) + 30%) calc(var(--gy) + 28%), rgba(184,150,96,.15), transparent 68%);
+    }
+
+    .glass-button {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.26);
+      background: rgba(255,255,255,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 12px 28px rgba(0,0,0,.12);
+      -webkit-backdrop-filter: blur(16px) saturate(155%);
+      backdrop-filter: blur(16px) saturate(155%);
+    }
+
+    .glass-button::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      content: "";
+      background: linear-gradient(115deg, rgba(255,255,255,.22), transparent 38% 72%, rgba(255,255,255,.08));
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      min-height: min(900px, 100svh);
+      overflow: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 76% 28%, rgba(184,150,96,.28), transparent 23%),
+        radial-gradient(circle at 91% 78%, rgba(48,91,67,.3), transparent 31%),
+        linear-gradient(122deg, #08110d 0%, #0d1c15 52%, #173326 100%);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      opacity: .2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.17'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(4px);
+      pointer-events: none;
+    }
+
+    .hero-orb--one {
+      top: 14%;
+      right: -160px;
+      width: 520px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.11);
+      box-shadow: 0 0 0 74px rgba(255,255,255,.018), 0 0 0 148px rgba(255,255,255,.012);
+    }
+
+    .hero-orb--two {
+      left: 48%;
+      bottom: -280px;
+      width: 520px;
+      aspect-ratio: 1;
+      background: rgba(184,150,96,.08);
+      filter: blur(72px);
+    }
+
+    .site-header {
+      position: fixed;
+      z-index: 100;
+      top: 14px;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+    }
+
+    .site-header .container,
+    .site-header .navbar,
+    .site-header .mobile-menu {
+      pointer-events: auto;
+    }
+
+    .navbar {
+      display: flex;
+      min-height: 58px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 16px;
+    }
+
+    .site-header .navbar {
+      transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        transform .35s ease;
+    }
+
+    .site-header.is-scrolled .navbar {
+      border-color: rgba(255,255,255,.34);
+      background:
+        radial-gradient(circle 240px at var(--gx) var(--gy), rgba(255,255,255,.22), transparent 64%),
+        linear-gradient(145deg, rgba(255,255,255,.18), rgba(255,255,255,.075) 46%, rgba(255,255,255,.045)),
+        rgba(16,38,27,.34);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.30),
+        inset 1px 0 0 rgba(255,255,255,.10),
+        0 14px 38px rgba(4,12,8,.16);
+      -webkit-backdrop-filter: blur(24px) saturate(165%);
+      backdrop-filter: blur(24px) saturate(165%);
+    }
+
+    .brand {
+      display: inline-flex;
+      min-width: 0;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.94);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-shadow:
+        0 1px 12px rgba(4,12,8,.34),
+        0 0 18px rgba(255,255,255,.07);
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      aspect-ratio: 1;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 50%;
+      background: rgba(255,255,255,.075);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16);
+      font-family: "Libre Caslon Display", Georgia, serif;
+      font-size: 1.05rem;
+      letter-spacing: -.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.2vw, 32px);
+      color: rgba(255,255,255,.84);
+      font-size: .84rem;
+      text-shadow: 0 1px 10px rgba(4,12,8,.30);
+    }
+
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: #fff; }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      min-height: 42px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border-radius: 999px;
+      padding: 0 20px;
+      font-size: .88rem;
+      font-weight: 700;
+      transition: transform .2s ease, background-color .2s ease, border-color .2s ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover { transform: translateY(-2px); }
+
+    .nav-cta { min-height: 40px; padding-inline: 17px; color: #fff; }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      cursor: pointer;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      width: 18px;
+      height: 1px;
+      content: "";
+      background: #fff;
+      transition: transform .25s ease, opacity .25s ease;
+    }
+
+    .menu-toggle {
+      grid-template-rows: repeat(3, 1px);
+      align-content: center;
+      gap: 5px;
+    }
+
+    .menu-open .menu-toggle span { opacity: 0; }
+    .menu-open .menu-toggle::before { transform: translateY(6px) rotate(45deg); }
+    .menu-open .menu-toggle::after { transform: translateY(-6px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      min-height: min(900px, 100svh);
+      grid-template-columns: minmax(0, 1.08fr) minmax(350px, .72fr);
+      gap: clamp(48px, 7vw, 110px);
+      align-items: center;
+      padding-block: 140px 72px;
+    }
+
+    .hero-copy-wrap { min-width: 0; }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-soft);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .hero-kicker::before {
+      width: 34px;
+      height: 1px;
+      content: "";
+      background: currentColor;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      margin: 26px 0 0;
+      font-family: "Libre Caslon Display", Georgia, serif;
+      font-size: clamp(3.7rem, 7.4vw, 7.15rem);
+      font-weight: 400;
+      line-height: .9;
+      letter-spacing: -.052em;
+    }
+
+    .hero h1 em {
+      color: var(--gold-soft);
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+    .hero-lead {
+      max-width: 620px;
+      margin: 28px 0 0;
+      color: rgba(255,255,255,.66);
+      font-size: clamp(1rem, 1.7vw, 1.16rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 34px;
+    }
+
+    .button-primary {
+      border: 1px solid rgba(229,205,164,.58);
+      background: #c5a26b;
+      color: #101b15;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.44), 0 12px 30px rgba(0,0,0,.18);
+    }
+
+    .button-primary:hover { background: #d0b27f; }
+    .button-secondary { color: #fff; }
+
+    .hero-proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 25px;
+      margin-top: 34px;
+      color: rgba(255,255,255,.58);
+      font-size: .78rem;
+    }
+
+    .hero-proof span {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .hero-proof span::before {
+      width: 5px;
+      height: 5px;
+      content: "";
+      border-radius: 50%;
+      background: var(--gold-soft);
+      box-shadow: 0 0 0 5px rgba(215,193,152,.08);
+    }
+
+    .hero-panel-wrap {
+      position: relative;
+      display: grid;
+      min-width: 0;
+      place-items: center;
+    }
+
+    .monogram {
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      left: 50%;
+      color: rgba(255,255,255,.045);
+      font-family: "Libre Caslon Display", Georgia, serif;
+      font-size: clamp(14rem, 25vw, 24rem);
+      line-height: .8;
+      letter-spacing: -.12em;
+      transform: translate(-52%, -55%);
+      user-select: none;
+    }
+
+    .consult-card {
+      width: min(100%, 420px);
+      border-radius: 18px;
+      padding: clamp(24px, 3vw, 34px);
+    }
+
+    .consult-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .consult-card-top small {
+      color: rgba(255,255,255,.55);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(255,255,255,.72);
+      font-size: .72rem;
+      white-space: nowrap;
+    }
+
+    .status-dot::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      border-radius: 50%;
+      background: #d7c198;
+      box-shadow:
+        0 0 0 5px rgba(215,193,152,.08),
+        0 0 14px rgba(215,193,152,.22);
+    }
+
+    .consult-card h2 {
+      margin: 34px 0 0;
+      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+
+    .consult-card p {
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.62);
+      font-size: .93rem;
+    }
+
+    .consult-list {
+      display: grid;
+      gap: 0;
+      margin: 28px 0 0;
+      border-top: 1px solid rgba(255,255,255,.13);
+    }
+
+    .consult-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 15px;
+      border-bottom: 1px solid rgba(255,255,255,.13);
+      color: rgba(255,255,255,.67);
+      font-size: .82rem;
+    }
+
+    .consult-item strong {
+      color: #fff;
+      font-size: .8rem;
+      text-align: right;
+    }
+
+    .consult-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 25px;
+      color: var(--gold-soft);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .ownership-note {
+      display: grid;
+      grid-template-columns: 30px minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.13);
+      color: rgba(255,255,255,.56);
+      font-size: .73rem;
+      line-height: 1.42;
+    }
+
+    .ownership-icon {
+      display: grid;
+      width: 30px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(215,193,152,.38);
+      border-radius: 50%;
+      color: var(--gold-soft);
+      font-size: .72rem;
+    }
+
+    .ownership-note strong {
+      display: block;
+      margin-bottom: 2px;
+      color: rgba(255,255,255,.92);
+      font-size: .75rem;
+    }
+
+    /* Practice areas */
+    .practice {
+      background: var(--paper);
+    }
+
+    .practice-head {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(280px, .55fr);
+      gap: 50px;
+      align-items: end;
+      margin-bottom: clamp(42px, 6vw, 72px);
+    }
+
+    .practice-head .section-copy { margin: 0; }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+    }
+
+    .practice-card {
+      position: relative;
+      min-width: 0;
+      min-height: 270px;
+      padding: clamp(26px, 4vw, 46px);
+      border-bottom: 1px solid var(--line);
+      transition: background .25s ease, transform .25s ease;
+    }
+
+    .practice-card:nth-child(odd) { border-right: 1px solid var(--line); }
+    .practice-card:hover { background: rgba(255,255,255,.42); }
+
+    .practice-number {
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+
+    .practice-card h3 {
+      max-width: 430px;
+      margin: 38px 0 0;
+      font-size: clamp(2rem, 3.1vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -.035em;
+    }
+
+    .practice-card p {
+      max-width: 470px;
+      margin: 18px 0 0;
+      color: var(--ink-soft);
+      font-size: .92rem;
+    }
+
+    .practice-arrow {
+      position: absolute;
+      top: 42px;
+      right: clamp(26px, 4vw, 46px);
+      display: grid;
+      width: 38px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--ink-soft);
+      transition: transform .25s ease, border-color .25s ease;
+    }
+
+    .practice-card:hover .practice-arrow {
+      border-color: rgba(184,150,96,.55);
+      transform: translate(3px, -3px);
+    }
+
+    /* Firm section: no fake portrait or forced titular profile. */
+    .firm {
+      background: var(--paper-2);
+    }
+
+    .firm-layout {
+      display: grid;
+      grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+      gap: clamp(55px, 8vw, 120px);
+      align-items: start;
+    }
+
+    .firm-statement {
+      position: sticky;
+      top: 40px;
+      min-width: 0;
+    }
+
+    .firm-statement h2 {
+      margin: 18px 0 0;
+      font-size: clamp(2.8rem, 5.6vw, 5.75rem);
+      line-height: .96;
+      letter-spacing: -.045em;
+    }
+
+    .firm-statement h2 em { color: #84683f; }
+
+    .firm-content {
+      min-width: 0;
+      padding-top: 44px;
+    }
+
+    .firm-intro {
+      margin: 0;
+      font-family: "Libre Caslon Display", Georgia, serif;
+      font-size: clamp(1.65rem, 3vw, 2.65rem);
+      line-height: 1.17;
+      letter-spacing: -.025em;
+    }
+
+    .firm-body {
+      max-width: 680px;
+      margin: 25px 0 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+    }
+
+    .values {
+      display: grid;
+      margin-top: 52px;
+      border-top: 1px solid var(--line);
+    }
+
+    .value {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 20px;
+      padding-block: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .value-index {
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+    }
+
+    .value h3 {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .value p {
+      max-width: 590px;
+      margin: 7px 0 0;
+      color: var(--ink-soft);
+      font-size: .9rem;
+    }
+
+    /* Process */
+    .process {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 15% 30%, rgba(184,150,96,.15), transparent 24%),
+        linear-gradient(120deg, #09130e, #10251a 64%, #173427);
+    }
+
+    .process::before {
+      position: absolute;
+      right: -250px;
+      bottom: -300px;
+      width: 650px;
+      aspect-ratio: 1;
+      content: "";
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 50%;
+      box-shadow: 0 0 0 90px rgba(255,255,255,.015), 0 0 0 180px rgba(255,255,255,.01);
+    }
+
+    .process-head {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, .55fr);
+      gap: 50px;
+      align-items: end;
+    }
+
+    .process .section-title { color: #fff; }
+    .process .section-copy { margin: 0; color: rgba(255,255,255,.6); }
+
+    .process-panel {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 64px;
+      border-radius: 18px;
+    }
+
+    .process-step {
+      min-width: 0;
+      padding: clamp(26px, 3.5vw, 42px);
+    }
+
+    .process-step + .process-step { border-left: 1px solid rgba(255,255,255,.13); }
+
+    .step-number {
+      display: grid;
+      width: 42px;
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(215,193,152,.43);
+      border-radius: 50%;
+      color: var(--gold-soft);
+      font-size: .72rem;
+      font-weight: 700;
+    }
+
+    .process-step h3 {
+      margin: 34px 0 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+
+    .process-step p {
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.58);
+      font-size: .88rem;
+    }
+
+    /* Knowledge / authority */
+    .knowledge {
+      background: var(--paper);
+    }
+
+    .knowledge-top {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 34px;
+      margin-bottom: 52px;
+    }
+
+    .knowledge-top .section-title { max-width: 780px; }
+
+    .text-link {
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 9px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid rgba(20,32,25,.35);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 18px;
+    }
+
+    .article {
+      display: flex;
+      min-width: 0;
+      min-height: 330px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(25px, 3vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.3);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .article:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .article--featured {
+      color: #fff;
+      border-color: transparent;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(184,150,96,.27), transparent 30%),
+        linear-gradient(145deg, #0b1711, #1a3829);
+    }
+
+    .article-tag {
+      color: var(--gold);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .article h3 {
+      margin: 18px 0 0;
+      font-size: clamp(1.75rem, 2.6vw, 2.75rem);
+      line-height: 1.05;
+      letter-spacing: -.033em;
+    }
+
+    .article:not(.article--featured) h3 { font-size: clamp(1.55rem, 2.15vw, 2.1rem); }
+
+    .article p {
+      margin: 20px 0 0;
+      color: var(--ink-soft);
+      font-size: .87rem;
+    }
+
+    .article--featured p { color: rgba(255,255,255,.58); }
+
+    .article-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 26px;
+      color: var(--gold);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+
+    /* Contact */
+    .contact {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      background:
+        radial-gradient(circle at 10% 30%, rgba(184,150,96,.2), transparent 22%),
+        radial-gradient(circle at 90% 75%, rgba(45,91,66,.3), transparent 30%),
+        #0b1711;
+    }
+
+    .contact::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.025), transparent 67%);
+    }
+
+    .contact-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, .88fr) minmax(360px, .72fr);
+      gap: clamp(45px, 7vw, 100px);
+      align-items: center;
+    }
+
+    .contact h2 {
+      max-width: 720px;
+      margin: 18px 0 0;
+      font-size: clamp(3rem, 6.4vw, 6.5rem);
+      line-height: .92;
+      letter-spacing: -.05em;
+    }
+
+    .contact h2 em { color: var(--gold-soft); }
+
+    .contact-copy {
+      max-width: 580px;
+      margin: 26px 0 0;
+      color: rgba(255,255,255,.61);
+      font-size: 1rem;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      margin-top: 35px;
+      color: rgba(255,255,255,.65);
+      font-size: .8rem;
+    }
+
+    .contact-details strong { display: block; margin-bottom: 3px; color: #fff; }
+
+    .contact-card {
+      width: 100%;
+      border-radius: 18px;
+      padding: clamp(25px, 3.6vw, 40px);
+    }
+
+    .contact-card h3 {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .contact-card > p {
+      margin: 8px 0 25px;
+      color: rgba(255,255,255,.56);
+      font-size: .83rem;
+    }
+
+    .form-grid { display: grid; gap: 16px; }
+    .field { display: grid; gap: 7px; }
+
+    .field label {
+      color: rgba(255,255,255,.68);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      min-height: 42px;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.18);
+      border-radius: 0;
+      outline: none;
+      background: transparent;
+      color: #fff;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(255,255,255,.33); }
+
+    .field textarea {
+      min-height: 86px;
+      padding-top: 10px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus { border-bottom-color: var(--gold-soft); }
+
+    .submit-button {
+      width: 100%;
+      min-height: 52px;
+      margin-top: 6px;
+      border: 1px solid rgba(229,205,164,.6);
+      border-radius: 999px;
+      background: #c5a26b;
+      color: #101b15;
+      font-size: .85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .submit-button:hover { background: #d0b27f; transform: translateY(-2px); }
+
+    .privacy-note {
+      margin: 14px 0 0;
+      color: rgba(255,255,255,.38);
+      font-size: .68rem;
+      text-align: center;
+    }
+
+    /* Footer */
+    .footer {
+      color: rgba(255,255,255,.58);
+      background: #07100c;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 40px;
+      padding-block: 56px 42px;
+    }
+
+    .footer-brand p {
+      max-width: 410px;
+      margin: 20px 0 0;
+      font-size: .84rem;
+    }
+
+    .footer h3 {
+      margin: 0 0 16px;
+      color: #fff;
+      font-family: "DM Sans", sans-serif;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .footer-links { display: grid; gap: 10px; font-size: .82rem; }
+    .footer-links a:hover { color: #fff; }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding-block: 22px 30px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .72rem;
+    }
+
+    .demo-badge {
+      position: fixed;
+      z-index: 80;
+      right: 16px;
+      bottom: 16px;
+      padding: 9px 13px;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 999px;
+      background: rgba(8,17,13,.72);
+      color: rgba(255,255,255,.78);
+      box-shadow: 0 12px 35px rgba(0,0,0,.2);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      font-size: .68rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 1020px) {
+      .nav-links,
+      .navbar > .nav-cta { display: none; }
+      .menu-toggle { display: grid; }
+
+      .mobile-menu {
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 20px;
+        left: 20px;
+        z-index: 40;
+        display: grid;
+        max-height: 0;
+        overflow: hidden;
+        border-radius: 16px;
+        opacity: 0;
+        transform: translateY(-8px);
+        pointer-events: none;
+        transition: max-height .3s ease, opacity .2s ease, transform .3s ease;
+      }
+
+      .menu-open .mobile-menu {
+        max-height: 430px;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .mobile-menu-inner {
+        display: grid;
+        gap: 0;
+        padding: 12px;
+      }
+
+      .mobile-menu a {
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255,255,255,.1);
+        color: rgba(255,255,255,.8);
+        font-size: .9rem;
+      }
+
+      .mobile-menu a:last-child {
+        margin-top: 10px;
+        border: 1px solid rgba(255,255,255,.18);
+        border-radius: 999px;
+        text-align: center;
+      }
+
+      .hero { min-height: auto; }
+
+      .hero-grid {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 55px;
+        padding-block: 150px 90px;
+      }
+
+      .hero-copy-wrap { max-width: 800px; }
+      .hero-panel-wrap { width: min(100%, 600px); justify-self: center; }
+
+
+      .practice-head,
+      .process-head {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .practice-head .section-copy,
+      .process .section-copy { margin-top: 0; }
+
+      .firm-layout {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .firm-statement { position: static; }
+      .firm-content { padding-top: 0; }
+
+      .article-grid { grid-template-columns: 1fr 1fr; }
+      .article--featured { grid-column: 1 / -1; }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 58px;
+      }
+
+      .contact-card { max-width: 680px; }
+    }
+
+    @media (max-width: 720px) {
+      .container { width: min(100% - 28px, var(--container)); }
+      .section { padding-block: 78px; }
+      .site-header { top: 9px; }
+      .navbar { min-height: 54px; padding: 5px 6px 5px 10px; border-radius: 14px; }
+      .brand { font-size: .73rem; gap: 8px; }
+      .brand-mark { width: 34px; }
+      .menu-toggle { width: 38px; height: 38px; }
+
+      .hero-grid { gap: 48px; padding-block: 120px 72px; }
+      .hero h1 { font-size: clamp(3.4rem, 17vw, 5.25rem); }
+      .hero h1 em { white-space: normal; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .button { width: 100%; }
+      .hero-proof { display: grid; gap: 11px; }
+      .hero-panel-wrap { width: 100%; }
+      .consult-card { width: 100%; border-radius: 16px; }
+      .monogram { font-size: 16rem; }
+
+      .practice-grid { grid-template-columns: 1fr; }
+      .practice-card:nth-child(odd) { border-right: 0; }
+      .practice-card { min-height: 245px; }
+      .practice-card h3 { margin-top: 32px; }
+
+      .value { grid-template-columns: 38px minmax(0,1fr); gap: 12px; }
+
+      .process-panel { grid-template-columns: 1fr; margin-top: 42px; border-radius: 16px; }
+      .process-step + .process-step { border-top: 1px solid rgba(255,255,255,.13); border-left: 0; }
+      .process-step h3 { margin-top: 25px; }
+
+      .knowledge-top { align-items: flex-start; flex-direction: column; }
+      .article-grid { grid-template-columns: 1fr; }
+      .article--featured { grid-column: auto; }
+      .article { min-height: 280px; }
+
+      .contact-details { display: grid; gap: 16px; }
+      .contact-card { border-radius: 16px; }
+
+      .footer-main { grid-template-columns: 1fr; gap: 34px; }
+      .footer-bottom { flex-direction: column; gap: 8px; }
+      .demo-badge { right: 10px; bottom: 10px; }
+    }
+
+    @media (max-width: 420px) {
+      .container { width: min(100% - 22px, var(--container)); }
+      .brand-text { max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
+      .hero h1 { font-size: 3.15rem; }
+      .consult-card-top { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .consult-card h2 { margin-top: 30px; }
+      .consult-item { align-items: flex-start; flex-direction: column; gap: 5px; }
+      .consult-item strong { text-align: left; }
+      .practice-arrow { top: 28px; }
+      .demo-badge { display: none; }
+    }
+
+    @media (hover: none) {
+      .practice-card:hover,
+      .article:hover,
+      .button:hover,
+      .submit-button:hover { transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .glass,
+      .glass-light,
+      .glass-button,
+      .mobile-menu { -webkit-backdrop-filter: none; backdrop-filter: none; }
+      .glass { background: #173025; }
+      .glass-light { background: rgba(255,255,255,.94); }
+    }
+
+
+    /* Comparador de versiones de la cotización */
+    .package-essential-only,
+    .package-auto-only { display: none !important; }
+
+    body[data-package="essential"] .package-essential-only { display: block !important; }
+    body[data-package="essential"] .package-professional-only,
+    body[data-package="essential"] .package-auto-only { display: none !important; }
+    body[data-package="professional"] .package-professional-only { display: block !important; }
+    body[data-package="professional"] .nav-links .package-professional-only,
+    body[data-package="professional"] .mobile-menu .package-professional-only { display: inline-flex !important; }
+    body[data-package="auto"] .package-professional-only { display: block !important; }
+    body[data-package="auto"] .package-auto-only { display: block !important; }
+    body[data-package="auto"] .nav-links .package-professional-only,
+    body[data-package="auto"] .nav-links .package-auto-only,
+    body[data-package="auto"] .mobile-menu .package-professional-only,
+    body[data-package="auto"] .mobile-menu .package-auto-only { display: inline-flex !important; }
+
+    body[data-package="essential"] .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    body[data-package="essential"] .glass::before { opacity: .25; }
+    body[data-package="essential"] .practice-card,
+    body[data-package="essential"] .article,
+    body[data-package="essential"] .button,
+    body[data-package="essential"] .submit-button { transition-duration: 0s; }
+    body[data-package="essential"] .practice-card:hover,
+    body[data-package="essential"] .article:hover,
+    body[data-package="essential"] .button:hover,
+    body[data-package="essential"] .submit-button:hover { transform: none; }
+
+    body[data-package="auto"] .practice-card,
+    body[data-package="auto"] .article {
+      outline: 1px dashed rgba(184,150,96,.32);
+      outline-offset: -8px;
+    }
+
+    body[data-package="auto"] .practice-card::after,
+    body[data-package="auto"] .article::after {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      content: "Editable desde el panel";
+      padding: 5px 8px;
+      border: 1px solid rgba(184,150,96,.25);
+      border-radius: 999px;
+      background: rgba(245,241,233,.82);
+      color: #6f5836;
+      font-size: .58rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .package-switcher {
+      position: fixed;
+      z-index: 120;
+      left: 18px;
+      bottom: 18px;
+      width: min(390px, calc(100vw - 36px));
+      color: var(--white);
+    }
+
+    .package-switcher-trigger {
+      display: none;
+      width: 100%;
+      min-height: 62px;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 10px 8px 12px;
+      border-radius: 17px;
+      color: var(--white);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .package-trigger-icon {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 12px;
+      background: rgba(255,255,255,.08);
+      color: var(--gold-soft);
+      font-size: 1rem;
+    }
+
+    .package-switcher-trigger > span:nth-child(2) { display: grid; gap: 1px; flex: 1; }
+    .package-switcher-trigger small,
+    .package-panel-top small { color: rgba(255,255,255,.55); font-size: .61rem; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .package-switcher-trigger strong { font-size: .86rem; }
+    .package-trigger-chevron { padding: 0 8px; color: rgba(255,255,255,.58); font-size: 1.25rem; }
+
+    .package-switcher-panel {
+      border-radius: 20px;
+      padding: 14px;
+      color: var(--white);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.035) 44%, rgba(255,255,255,.018)),
+        rgba(8, 21, 15, .84);
+      box-shadow: 0 28px 70px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.16);
+      transition: opacity .22s ease, transform .22s ease;
+    }
+
+    .package-switcher.is-collapsed .package-switcher-panel {
+      display: none;
+    }
+
+    .package-switcher.is-collapsed .package-switcher-trigger { display: flex; }
+
+    .package-panel-top,
+    .package-current-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .package-panel-top { padding: 2px 3px 12px; }
+    .package-panel-top > div { display: grid; gap: 2px; }
+    .package-panel-top strong { font-size: .9rem; }
+
+    .package-panel-close {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 10px;
+      background: rgba(255,255,255,.055);
+      color: rgba(255,255,255,.72);
+      cursor: pointer;
+      font-size: 1.05rem;
+    }
+
+    .package-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      background: rgba(0,0,0,.17);
+    }
+
+    .package-tabs button {
+      min-width: 0;
+      padding: 9px 6px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255,255,255,.58);
+      cursor: pointer;
+      text-align: center;
+      transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .package-tabs button:hover { color: rgba(255,255,255,.9); }
+    .package-tabs button[aria-selected="true"] {
+      border-color: rgba(215,193,152,.25);
+      background: linear-gradient(145deg, rgba(215,193,152,.2), rgba(255,255,255,.08));
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15), 0 8px 18px rgba(0,0,0,.13);
+    }
+
+    .package-tabs button span,
+    .package-tabs button small { display: block; overflow: hidden; text-overflow: ellipsis; }
+    .package-tabs button span { font-size: .7rem; font-weight: 700; white-space: nowrap; }
+    .package-tabs button small { margin-top: 2px; color: currentColor; font-size: .53rem; opacity: .66; white-space: nowrap; }
+
+    .package-current {
+      margin-top: 10px;
+      padding: 13px;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 14px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .package-current-head > span:first-child { font-size: .76rem; font-weight: 700; }
+    #package-current-tag {
+      padding: 4px 7px;
+      border: 1px solid rgba(215,193,152,.2);
+      border-radius: 999px;
+      color: var(--gold-soft);
+      font-size: .54rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+
+    .package-current p { margin: 8px 0 10px; color: rgba(255,255,255,.64); font-size: .67rem; line-height: 1.45; }
+    .package-feature-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .package-feature-list span {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.065);
+      color: rgba(255,255,255,.72);
+      font-size: .55rem;
+    }
+
+    .package-panel-note { margin: 10px 3px 0; color: rgba(255,255,255,.42); font-size: .56rem; line-height: 1.35; }
+
+    .whatsapp-only-card { align-self: stretch; }
+    .whatsapp-badge {
+      display: inline-flex;
+      margin-bottom: 22px;
+      padding: 6px 9px;
+      border: 1px solid rgba(215,193,152,.28);
+      border-radius: 999px;
+      color: var(--gold-soft);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .whatsapp-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 56px;
+      margin-top: 30px;
+      padding: 12px 22px;
+      line-height: 1.25;
+      text-align: left;
+      text-decoration: none;
+    }
+
+    .whatsapp-button-label { min-width: 0; }
+
+    .whatsapp-button-arrow {
+      display: grid;
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+      place-items: center;
+      border: 1px solid rgba(16,27,21,.18);
+      border-radius: 50%;
+      font-size: .92rem;
+      line-height: 1;
+    }
+
+    .contact-alternative {
+      display: grid;
+      gap: 11px;
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
+
+    .contact-alternative-label {
+      color: rgba(255,255,255,.46);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .whatsapp-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 50px;
+      padding: 11px 20px;
+      border: 1px solid rgba(215,193,152,.34);
+      border-radius: 999px;
+      background: rgba(255,255,255,.055);
+      color: rgba(255,255,255,.9);
+      font-size: .82rem;
+      font-weight: 700;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
+    }
+
+    .whatsapp-secondary:hover {
+      border-color: rgba(215,193,152,.62);
+      background: rgba(255,255,255,.095);
+      transform: translateY(-2px);
+    }
+
+    .whatsapp-secondary-icon {
+      display: grid;
+      flex: 0 0 25px;
+      width: 25px;
+      height: 25px;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(215,193,152,.15);
+      color: var(--gold-soft);
+      font-size: .78rem;
+    }
+
+    /* Simulación del panel autoadministrable */
+    .admin-preview {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 82% 12%, rgba(184,150,96,.13), transparent 26%),
+        linear-gradient(180deg, #e8e2d8, #f5f1e9);
+    }
+
+    .admin-preview-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr);
+      align-items: end;
+      gap: 44px;
+    }
+    .admin-preview-head .section-copy { margin: 0; }
+
+    .admin-shell {
+      display: grid;
+      min-height: 650px;
+      grid-template-columns: 210px minmax(0, 1fr);
+      margin-top: 54px;
+      overflow: hidden;
+      border: 1px solid rgba(20,32,25,.15);
+      border-radius: 22px;
+      background: #f9f7f2;
+      box-shadow: 0 30px 80px rgba(12,23,18,.16);
+    }
+
+    .admin-sidebar {
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      background: #102119;
+      color: rgba(255,255,255,.7);
+    }
+
+    .admin-brand { display: flex; align-items: center; gap: 10px; padding: 0 6px 22px; border-bottom: 1px solid rgba(255,255,255,.09); }
+    .admin-brand .brand-mark { width: 37px; height: 37px; }
+    .admin-brand > span:last-child { display: grid; gap: 1px; }
+    .admin-brand strong { color: #fff; font-size: .76rem; }
+    .admin-brand small { color: rgba(255,255,255,.38); font-size: .56rem; }
+
+    .admin-sidebar nav { display: grid; gap: 5px; margin-top: 20px; }
+    .admin-sidebar nav button {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: rgba(255,255,255,.55);
+      cursor: default;
+      text-align: left;
+      font-size: .68rem;
+    }
+    .admin-sidebar nav button span { width: 20px; color: rgba(215,193,152,.65); text-align: center; }
+    .admin-sidebar nav button.is-active { border-color: rgba(215,193,152,.18); background: rgba(215,193,152,.1); color: #fff; }
+
+    .admin-user { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 12px 6px 0; border-top: 1px solid rgba(255,255,255,.09); }
+    .admin-user > span { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: rgba(215,193,152,.17); color: var(--gold-soft); font-size: .61rem; font-weight: 700; }
+    .admin-user > div { display: grid; }
+    .admin-user strong { color: rgba(255,255,255,.85); font-size: .62rem; }
+    .admin-user small { color: rgba(255,255,255,.35); font-size: .53rem; }
+
+    .admin-workspace { padding: 28px; overflow: hidden; }
+    .admin-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .admin-overline { color: #7d897f; font-size: .58rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .admin-toolbar h3 { margin: 4px 0 0; font-size: 1.35rem; }
+    .admin-toolbar > button,
+    .admin-card-head button,
+    .admin-row button,
+    .admin-editor-actions button {
+      border: 1px solid rgba(20,32,25,.13);
+      border-radius: 9px;
+      background: #fff;
+      color: #26342c;
+      font-size: .61rem;
+      font-weight: 700;
+    }
+    .admin-toolbar > button { padding: 10px 13px; background: #152b20; color: #fff; }
+
+    .admin-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 24px; }
+    .admin-metrics article { display: grid; gap: 5px; padding: 17px; border: 1px solid rgba(20,32,25,.1); border-radius: 13px; background: #fff; }
+    .admin-metrics span { color: #78847c; font-size: .58rem; font-weight: 700; text-transform: uppercase; }
+    .admin-metrics strong { font-size: 1.45rem; line-height: 1; }
+    .admin-metrics small { color: #8b958e; font-size: .56rem; }
+
+    .admin-content-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(280px, .88fr); gap: 14px; margin-top: 14px; }
+    .admin-list-card,
+    .admin-editor-card { overflow: hidden; border: 1px solid rgba(20,32,25,.1); border-radius: 14px; background: #fff; }
+    .admin-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-bottom: 1px solid rgba(20,32,25,.08); }
+    .admin-card-head > div { display: grid; gap: 2px; }
+    .admin-card-head span { color: #8b958e; font-size: .54rem; font-weight: 700; text-transform: uppercase; }
+    .admin-card-head h4 { margin: 0; font-size: .8rem; }
+    .admin-card-head button { padding: 7px 9px; }
+
+    .admin-row { display: grid; grid-template-columns: 22px minmax(0,1fr) auto auto; align-items: center; gap: 9px; padding: 13px 15px; border-bottom: 1px solid rgba(20,32,25,.07); }
+    .admin-row:last-child { border-bottom: 0; }
+    .drag-handle { color: #a8b0aa; font-size: .72rem; letter-spacing: -.12em; }
+    .admin-row > div { display: grid; gap: 2px; min-width: 0; }
+    .admin-row strong { overflow: hidden; font-size: .65rem; text-overflow: ellipsis; white-space: nowrap; }
+    .admin-row small { overflow: hidden; color: #89938c; font-size: .54rem; text-overflow: ellipsis; white-space: nowrap; }
+    .status-pill { padding: 4px 6px; border-radius: 999px; background: #e8f3ec; color: #39704e; font-size: .5rem; font-weight: 700; }
+    .admin-row button { padding: 6px 8px; }
+
+    .admin-editor-card { padding-bottom: 14px; }
+    .admin-editor-card label { display: grid; gap: 5px; margin: 13px 15px; color: #68736c; font-size: .56rem; font-weight: 700; }
+    .admin-editor-card input,
+    .admin-editor-card textarea { width: 100%; padding: 10px; border: 1px solid rgba(20,32,25,.12); border-radius: 9px; background: #faf9f6; color: #28362e; font-size: .62rem; line-height: 1.45; resize: none; }
+    .admin-editor-card textarea { min-height: 96px; }
+    .saved-state { color: #39704e !important; }
+    .admin-editor-actions { display: flex; justify-content: flex-end; gap: 7px; padding: 2px 15px 0; }
+    .admin-editor-actions button { padding: 8px 10px; }
+    .admin-editor-actions button.primary { background: #152b20; color: #fff; }
+    .admin-disclaimer { margin: 18px 0 0; color: #69766e; font-size: .68rem; text-align: center; }
+
+    @media (max-width: 1020px) {
+      .admin-preview-head { grid-template-columns: 1fr; gap: 22px; }
+      .admin-preview-head .section-copy { margin: 0; }
+      .admin-shell { grid-template-columns: 175px minmax(0,1fr); }
+      .admin-content-grid { grid-template-columns: 1fr; }
+      body[data-package="professional"] .mobile-menu .package-professional-only,
+      body[data-package="auto"] .mobile-menu .package-professional-only,
+      body[data-package="auto"] .mobile-menu .package-auto-only { display: block !important; }
+    }
+
+    @media (max-width: 720px) {
+      .package-switcher { left: 10px; right: 10px; bottom: 10px; width: auto; }
+      .package-switcher-panel { padding: 11px; border-radius: 17px; }
+      .package-tabs button { padding-inline: 3px; }
+      .package-tabs button span { font-size: .62rem; }
+      .package-tabs button small { display: none; }
+      .package-current { padding: 11px; }
+      .package-panel-note { display: none; }
+      .demo-badge { display: none; }
+      .admin-shell { min-height: 0; grid-template-columns: 1fr; }
+      .admin-sidebar { display: none; }
+      .admin-workspace { padding: 18px; }
+      .admin-toolbar { align-items: flex-start; }
+      .admin-toolbar > button { padding: 9px 10px; font-size: .55rem; }
+      .admin-metrics { grid-template-columns: 1fr 1fr; }
+      .admin-metrics article:last-child { grid-column: 1 / -1; }
+      .admin-content-grid { grid-template-columns: 1fr; }
+      .admin-row { grid-template-columns: 16px minmax(0,1fr) auto; }
+      .admin-row .status-pill { display: none; }
+      body[data-package="auto"] .practice-card::after,
+      body[data-package="auto"] .article::after { right: 14px; bottom: 13px; font-size: .5rem; }
+    }
+
+    @media (max-width: 420px) {
+      .package-switcher-panel { max-height: 66vh; overflow: auto; }
+      .package-feature-list span:nth-child(n+3) { display: none; }
+      .package-current p { margin-bottom: 7px; }
+      .whatsapp-button { padding-inline: 18px; }
+      .whatsapp-secondary { padding-inline: 16px; }
+      .admin-workspace { padding: 14px; }
+      .admin-toolbar h3 { font-size: 1.08rem; }
+      .admin-metrics { gap: 8px; }
+      .admin-metrics article { padding: 13px; }
+      .admin-row button { display: none; }
+      .admin-row { grid-template-columns: 16px minmax(0,1fr); }
+    }
+
+
+    /* Refinamiento Liquid Glass del panel autoadministrable */
+    .admin-preview {
+      position: relative;
+      isolation: isolate;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 14% 12%, rgba(215,193,152,.18), transparent 24%),
+        radial-gradient(circle at 88% 24%, rgba(74,126,96,.24), transparent 27%),
+        radial-gradient(circle at 54% 108%, rgba(184,150,96,.14), transparent 35%),
+        linear-gradient(145deg, #07110d 0%, #0c1d15 46%, #153326 100%);
+    }
+
+    .admin-preview::before,
+    .admin-preview::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .admin-preview::before {
+      top: 12%;
+      right: -130px;
+      width: 390px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 0 0 72px rgba(255,255,255,.016), 0 0 0 145px rgba(255,255,255,.01);
+    }
+
+    .admin-preview::after {
+      left: 7%;
+      bottom: 4%;
+      width: 270px;
+      aspect-ratio: 1;
+      background: rgba(184,150,96,.09);
+      filter: blur(72px);
+    }
+
+    .admin-preview .section-title { color: #fffdf8; }
+    .admin-preview .section-copy { color: rgba(255,255,255,.58); }
+    .admin-preview .eyebrow { color: var(--gold-soft); }
+
+    .admin-shell {
+      position: relative;
+      isolation: isolate;
+      border-color: rgba(255,255,255,.16);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035) 46%, rgba(255,255,255,.02)),
+        rgba(5,18,12,.46);
+      box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.22),
+        inset 1px 0 0 rgba(255,255,255,.06),
+        0 38px 110px rgba(0,0,0,.38);
+      -webkit-backdrop-filter: blur(24px) saturate(145%);
+      backdrop-filter: blur(24px) saturate(145%);
+    }
+
+    .admin-shell::before {
+      position: absolute;
+      z-index: -1;
+      inset: -1px;
+      content: "";
+      pointer-events: none;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle 420px at 12% 7%, rgba(255,255,255,.21), rgba(255,255,255,.055) 28%, transparent 64%),
+        radial-gradient(circle 360px at 90% 96%, rgba(215,193,152,.12), transparent 64%);
+      opacity: .92;
+    }
+
+    .admin-shell::after {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      border-radius: inherit;
+      background: linear-gradient(115deg, rgba(255,255,255,.12), transparent 24% 76%, rgba(255,255,255,.035));
+      mix-blend-mode: screen;
+    }
+
+    .admin-sidebar {
+      position: relative;
+      z-index: 4;
+      border-right: 1px solid rgba(255,255,255,.09);
+      background:
+        linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.018) 52%),
+        rgba(5,20,13,.48);
+      box-shadow: inset -1px 0 0 rgba(0,0,0,.18);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      backdrop-filter: blur(20px) saturate(145%);
+    }
+
+    .admin-brand {
+      border-bottom-color: rgba(255,255,255,.1);
+    }
+
+    .admin-brand .brand-mark {
+      border-color: rgba(255,255,255,.24);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.035)),
+        rgba(184,150,96,.09);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.23), 0 10px 28px rgba(0,0,0,.16);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+    }
+
+    .admin-sidebar nav button {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255,255,255,0);
+      transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .admin-sidebar nav button::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,.12), transparent 40% 75%, rgba(255,255,255,.035));
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+
+    .admin-sidebar nav button:hover,
+    .admin-sidebar nav button.is-active {
+      border-color: rgba(215,193,152,.22);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.095), rgba(255,255,255,.025)),
+        rgba(215,193,152,.075);
+      color: #fff;
+      transform: translateX(2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 10px 24px rgba(0,0,0,.08);
+    }
+
+    .admin-sidebar nav button:hover::before,
+    .admin-sidebar nav button.is-active::before { opacity: 1; }
+
+    .admin-user {
+      border-top-color: rgba(255,255,255,.1);
+    }
+
+    .admin-user > span {
+      border: 1px solid rgba(215,193,152,.18);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.025)),
+        rgba(215,193,152,.11);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.15);
+    }
+
+    .admin-workspace {
+      position: relative;
+      z-index: 4;
+      background:
+        radial-gradient(circle at 92% 6%, rgba(255,255,255,.72), transparent 22%),
+        linear-gradient(145deg, rgba(255,255,255,.68), rgba(245,241,233,.43) 52%, rgba(236,230,220,.32)),
+        rgba(245,241,233,.45);
+      color: var(--ink);
+      box-shadow: inset 1px 0 0 rgba(255,255,255,.24);
+      -webkit-backdrop-filter: blur(28px) saturate(148%);
+      backdrop-filter: blur(28px) saturate(148%);
+    }
+
+    .admin-workspace::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.38), transparent 22% 72%, rgba(184,150,96,.04));
+      opacity: .72;
+    }
+
+    .admin-toolbar,
+    .admin-metrics,
+    .admin-content-grid { position: relative; z-index: 1; }
+
+    .admin-overline { color: #75827a; }
+
+    .admin-toolbar > button,
+    .admin-card-head button,
+    .admin-row button,
+    .admin-editor-actions button {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255,255,255,.68);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.68), rgba(255,255,255,.27)),
+        rgba(245,241,233,.34);
+      color: #26342c;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 8px 22px rgba(12,23,18,.08);
+      -webkit-backdrop-filter: blur(15px) saturate(150%);
+      backdrop-filter: blur(15px) saturate(150%);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .admin-toolbar > button::before,
+    .admin-card-head button::before,
+    .admin-row button::before,
+    .admin-editor-actions button::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,.34), transparent 42% 76%, rgba(255,255,255,.1));
+    }
+
+    .admin-toolbar > button:hover,
+    .admin-card-head button:hover,
+    .admin-row button:hover,
+    .admin-editor-actions button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(184,150,96,.32);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.92), 0 12px 28px rgba(12,23,18,.12);
+    }
+
+    .admin-toolbar > button,
+    .admin-editor-actions button.primary {
+      border-color: rgba(255,255,255,.17);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.025)),
+        rgba(15,43,30,.93);
+      color: #fff;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 12px 30px rgba(12,23,18,.2);
+    }
+
+    .admin-metrics article {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255,255,255,.72);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.27) 58%, rgba(255,255,255,.16)),
+        rgba(245,241,233,.38);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 16px 38px rgba(12,23,18,.09);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      backdrop-filter: blur(18px) saturate(145%);
+    }
+
+    .admin-metrics article::before {
+      position: absolute;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background:
+        radial-gradient(circle 120px at 15% 8%, rgba(255,255,255,.9), transparent 64%),
+        linear-gradient(115deg, rgba(255,255,255,.18), transparent 45% 76%, rgba(184,150,96,.04));
+    }
+
+    .admin-metrics article > * { position: relative; z-index: 1; }
+
+    .admin-list-card,
+    .admin-editor-card {
+      position: relative;
+      border-color: rgba(255,255,255,.72);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.72), rgba(255,255,255,.28) 56%, rgba(255,255,255,.18)),
+        rgba(245,241,233,.36);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.94), 0 20px 46px rgba(12,23,18,.1);
+      -webkit-backdrop-filter: blur(20px) saturate(145%);
+      backdrop-filter: blur(20px) saturate(145%);
+    }
+
+    .admin-list-card::before,
+    .admin-editor-card::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(115deg, rgba(255,255,255,.24), transparent 34% 78%, rgba(184,150,96,.045));
+    }
+
+    .admin-card-head,
+    .admin-row,
+    .admin-editor-card label,
+    .admin-editor-actions { position: relative; z-index: 1; }
+
+    .admin-card-head { border-bottom-color: rgba(20,32,25,.075); }
+
+    .admin-row {
+      border-bottom-color: rgba(20,32,25,.065);
+      transition: background .2s ease;
+    }
+
+    .admin-row:hover {
+      background: rgba(255,255,255,.22);
+    }
+
+    .status-pill {
+      border: 1px solid rgba(57,112,78,.12);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.48), rgba(255,255,255,.12)),
+        rgba(207,235,218,.62);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+
+    .admin-editor-card input,
+    .admin-editor-card textarea {
+      border-color: rgba(255,255,255,.84);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.84), rgba(255,255,255,.58)),
+        rgba(250,249,246,.86);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.98), inset 0 0 0 1px rgba(20,32,25,.035), 0 8px 20px rgba(12,23,18,.045);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+
+    .admin-editor-card input:focus,
+    .admin-editor-card textarea:focus {
+      outline: 2px solid rgba(184,150,96,.24);
+      outline-offset: 1px;
+    }
+
+    .saved-state {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      border: 1px solid rgba(57,112,78,.12);
+      border-radius: 999px;
+      background: rgba(220,239,228,.54);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.64);
+    }
+
+    .admin-disclaimer { color: rgba(255,255,255,.46); }
+
+    @media (max-width: 720px) {
+      .admin-workspace {
+        background:
+          linear-gradient(145deg, rgba(255,255,255,.72), rgba(245,241,233,.46)),
+          rgba(245,241,233,.48);
+      }
+    }
+
+  </style>
+</head>
+
+<body data-package="professional">
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar glass" aria-label="Navegación principal">
+        <a class="brand" href="#inicio" aria-label="Bufete GP, inicio">
+          <span class="brand-mark">GP</span>
+          <span class="brand-text">BUFETE GP</span>
+        </a>
+
+        <div class="nav-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#despacho">El despacho</a>
+          <a href="#metodo">Método</a>
+          <a class="package-professional-only" href="#contenido">Publicaciones</a>
+          <a class="package-auto-only" href="#administracion">Panel de gestión</a>
+        </div>
+
+        <a class="nav-cta glass-button" href="#contacto">Solicitar consulta</a>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false">
+          <span></span>
+        </button>
+      </nav>
+
+      <div class="mobile-menu glass" aria-hidden="true">
+        <div class="mobile-menu-inner">
+          <a href="#servicios">Servicios</a>
+          <a href="#despacho">El despacho</a>
+          <a href="#metodo">Método</a>
+          <a class="package-professional-only" href="#contenido">Publicaciones</a>
+          <a class="package-auto-only" href="#administracion">Panel de gestión</a>
+          <a href="#contacto">Solicitar consulta</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <span class="hero-orb hero-orb--one" aria-hidden="true"></span>
+      <span class="hero-orb hero-orb--two" aria-hidden="true"></span>
+
+      <div class="container hero-grid">
+        <div class="hero-copy-wrap">
+          <span class="hero-kicker">Asesoría jurídica estratégica</span>
+          <h1>Claridad legal para decisiones que <em>sí importan.</em></h1>
+          <p class="hero-lead">
+            Atención jurídica cercana, rigurosa y orientada a proteger sus intereses con una estrategia clara desde el primer encuentro.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contacto">Agendar una consulta <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary glass-button" href="#servicios">Conocer servicios</a>
+          </div>
+
+          <div class="hero-proof" aria-label="Principios de atención">
+            <span>Atención confidencial</span>
+            <span>Comunicación directa</span>
+            <span>Seguimiento profesional</span>
+          </div>
+        </div>
+
+        <div class="hero-panel-wrap">
+          <span class="monogram" aria-hidden="true">GP</span>
+
+          <article class="consult-card glass" aria-label="Información de consulta">
+            <div class="consult-card-top">
+              <small>Bufete GP</small>
+              <span class="status-dot">Atención con cita</span>
+            </div>
+
+            <h2 class="serif">Consulta jurídica personalizada</h2>
+            <p>Comparta brevemente su situación para identificar el tipo de orientación que requiere.</p>
+
+            <div class="consult-list">
+              <div class="consult-item">
+                <span>Modalidad</span>
+                <strong>Presencial o a distancia</strong>
+              </div>
+              <div class="consult-item">
+                <span>Ubicación</span>
+                <strong>Villahermosa, Tabasco</strong>
+              </div>
+              <div class="consult-item">
+                <span>Contacto</span>
+                <strong>WhatsApp y correo</strong>
+              </div>
+            </div>
+
+            <a class="consult-link" href="#contacto">Solicitar orientación <span aria-hidden="true">→</span></a>
+
+            <div class="ownership-note" aria-label="Entrega y control del sitio">
+              <span class="ownership-icon" aria-hidden="true">✓</span>
+              <span>
+                <strong>Su sitio, bajo su control</strong>
+                Dominio, accesos y contenidos quedan documentados a nombre del despacho.
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section practice reveal" id="servicios">
+      <div class="container">
+        <div class="practice-head">
+          <div>
+            <p class="eyebrow">Áreas de práctica</p>
+            <h2 class="section-title serif">Experiencia jurídica presentada con orden y precisión.</h2>
+          </div>
+          <p class="section-copy">
+            Cada asunto requiere una lectura cuidadosa de sus circunstancias. El despacho ofrece orientación profesional con un trato claro y personalizado.
+          </p>
+        </div>
+
+        <div class="practice-grid">
+          <article class="practice-card">
+            <span class="practice-number">01</span>
+            <span class="practice-arrow" aria-hidden="true">↗</span>
+            <h3 class="serif">Derecho familiar</h3>
+            <p>Divorcios, pensiones, guarda y custodia, sucesiones y acompañamiento jurídico en procesos sensibles.</p>
+          </article>
+
+          <article class="practice-card">
+            <span class="practice-number">02</span>
+            <span class="practice-arrow" aria-hidden="true">↗</span>
+            <h3 class="serif">Asuntos civiles</h3>
+            <p>Contratos, arrendamientos, obligaciones, recuperación de bienes y representación en controversias civiles.</p>
+          </article>
+
+          <article class="practice-card">
+            <span class="practice-number">03</span>
+            <span class="practice-arrow" aria-hidden="true">↗</span>
+            <h3 class="serif">Asesoría preventiva</h3>
+            <p>Revisión documental y análisis de riesgos antes de tomar decisiones, firmar acuerdos o iniciar procedimientos.</p>
+          </article>
+
+          <article class="practice-card">
+            <span class="practice-number">04</span>
+            <span class="practice-arrow" aria-hidden="true">↗</span>
+            <h3 class="serif">Atención empresarial</h3>
+            <p>Acompañamiento jurídico para negocios, relaciones contractuales y necesidades legales de operación.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section firm reveal" id="despacho">
+      <div class="container firm-layout">
+        <div class="firm-statement">
+          <p class="eyebrow">El despacho</p>
+          <h2 class="serif">La confianza se construye con <em>claridad.</em></h2>
+        </div>
+
+        <div class="firm-content">
+          <p class="firm-intro">
+            Una práctica jurídica profesional no comienza con promesas: comienza con escuchar, explicar el escenario y definir una estrategia responsable.
+          </p>
+          <p class="firm-body">
+            En Bufete GP, cada asunto se analiza de manera individual. El objetivo es que la persona comprenda sus alternativas, riesgos y siguientes pasos antes de tomar una decisión.
+          </p>
+
+          <div class="values">
+            <article class="value">
+              <span class="value-index">01</span>
+              <div>
+                <h3>Trato directo</h3>
+                <p>Comunicación clara con la persona responsable de analizar y dar seguimiento a su asunto.</p>
+              </div>
+            </article>
+
+            <article class="value">
+              <span class="value-index">02</span>
+              <div>
+                <h3>Criterio profesional</h3>
+                <p>Recomendaciones sustentadas en el análisis del caso, no en soluciones genéricas.</p>
+              </div>
+            </article>
+
+            <article class="value">
+              <span class="value-index">03</span>
+              <div>
+                <h3>Confidencialidad</h3>
+                <p>Manejo responsable de la información y de los documentos compartidos por cada cliente.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process reveal" id="metodo">
+      <div class="container">
+        <div class="process-head">
+          <div>
+            <p class="eyebrow">Método de atención</p>
+            <h2 class="section-title serif">Un proceso sencillo para asuntos que no lo son.</h2>
+          </div>
+          <p class="section-copy">
+            Desde el primer contacto, el cliente sabe qué información se necesita y cuál es el siguiente paso.
+          </p>
+        </div>
+
+        <div class="process-panel glass">
+          <article class="process-step">
+            <span class="step-number">01</span>
+            <h3>Primer contacto</h3>
+            <p>El cliente comparte de forma breve su situación y se agenda la consulta correspondiente.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="step-number">02</span>
+            <h3>Análisis jurídico</h3>
+            <p>Se revisan antecedentes, documentos, objetivos y posibles alternativas de actuación.</p>
+          </article>
+
+          <article class="process-step">
+            <span class="step-number">03</span>
+            <h3>Estrategia y seguimiento</h3>
+            <p>Se explican los pasos propuestos y se mantiene comunicación durante el desarrollo del asunto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section knowledge reveal package-professional-only" id="contenido">
+      <div class="container">
+        <div class="knowledge-top">
+          <div>
+            <p class="eyebrow">Orientación jurídica</p>
+            <h2 class="section-title serif">Información útil antes de tomar una decisión.</h2>
+          </div>
+          <a class="text-link" href="#contacto">Ver publicaciones <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="article-grid">
+          <article class="article article--featured">
+            <div>
+              <span class="article-tag">Guía destacada</span>
+              <h3 class="serif">Qué documentos conviene reunir antes de una consulta jurídica</h3>
+              <p>Una preparación básica permite aprovechar mejor el tiempo de la consulta y realizar un análisis más preciso.</p>
+            </div>
+            <span class="article-more">Leer orientación <span aria-hidden="true">→</span></span>
+          </article>
+
+          <article class="article">
+            <div>
+              <span class="article-tag">Prevención</span>
+              <h3 class="serif">Antes de firmar un contrato</h3>
+              <p>Aspectos que conviene revisar para identificar obligaciones, riesgos y condiciones relevantes.</p>
+            </div>
+            <span class="article-more">Leer orientación <span aria-hidden="true">→</span></span>
+          </article>
+
+          <article class="article">
+            <div>
+              <span class="article-tag">Consulta inicial</span>
+              <h3 class="serif">Cómo explicar su caso con claridad</h3>
+              <p>Una cronología breve y documentos ordenados ayudan a comprender mejor cualquier situación legal.</p>
+            </div>
+            <span class="article-more">Leer orientación <span aria-hidden="true">→</span></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section admin-preview reveal package-auto-only" id="administracion">
+      <div class="container">
+        <div class="admin-preview-head">
+          <div>
+            <p class="eyebrow">Vista privada ilustrativa</p>
+            <h2 class="section-title serif">Contenido editable sin modificar código.</h2>
+          </div>
+          <p class="section-copy">
+            La versión autoadministrable agrega un panel privado para actualizar servicios y publicar artículos. Conserva la identidad Liquid Glass del sitio en una versión más sobria, legible y orientada al trabajo diario.
+          </p>
+        </div>
+
+        <div class="admin-shell" aria-label="Demostración de panel autoadministrable">
+          <aside class="admin-sidebar">
+            <div class="admin-brand">
+              <span class="brand-mark">GP</span>
+              <span><strong>Bufete GP</strong><small>Panel de contenido</small></span>
+            </div>
+            <nav aria-label="Secciones del panel">
+              <button class="is-active" type="button"><span>▦</span> Resumen</button>
+              <button type="button"><span>§</span> Servicios</button>
+              <button type="button"><span>✎</span> Publicaciones</button>
+              <button type="button"><span>⚙</span> Configuración</button>
+            </nav>
+            <div class="admin-user"><span>GP</span><div><strong>Administración</strong><small>Acceso privado</small></div></div>
+          </aside>
+
+          <div class="admin-workspace">
+            <header class="admin-toolbar">
+              <div>
+                <span class="admin-overline">Contenido del sitio</span>
+                <h3>Resumen editorial</h3>
+              </div>
+              <button type="button">+ Nueva publicación</button>
+            </header>
+
+            <div class="admin-metrics">
+              <article><span>Servicios activos</span><strong>4</strong><small>Todos visibles</small></article>
+              <article><span>Publicaciones</span><strong>3</strong><small>1 destacada</small></article>
+              <article><span>Última edición</span><strong>Hoy</strong><small>Hace 18 minutos</small></article>
+            </div>
+
+            <div class="admin-content-grid">
+              <section class="admin-list-card">
+                <div class="admin-card-head"><div><span>Servicios</span><h4>Áreas de práctica</h4></div><button type="button">Administrar</button></div>
+                <div class="admin-row"><span class="drag-handle">⋮⋮</span><div><strong>Derecho familiar</strong><small>Divorcios, pensiones, custodia…</small></div><span class="status-pill">Publicado</span><button type="button">Editar</button></div>
+                <div class="admin-row"><span class="drag-handle">⋮⋮</span><div><strong>Asuntos civiles</strong><small>Contratos, arrendamientos…</small></div><span class="status-pill">Publicado</span><button type="button">Editar</button></div>
+                <div class="admin-row"><span class="drag-handle">⋮⋮</span><div><strong>Asesoría preventiva</strong><small>Revisión documental y riesgos…</small></div><span class="status-pill">Publicado</span><button type="button">Editar</button></div>
+              </section>
+
+              <section class="admin-editor-card">
+                <div class="admin-card-head"><div><span>Edición rápida</span><h4>Publicación destacada</h4></div><span class="saved-state">✓ Guardado</span></div>
+                <label>Título<input type="text" value="Qué documentos conviene reunir antes de una consulta jurídica" readonly /></label>
+                <label>Resumen<textarea readonly>Una preparación básica permite aprovechar mejor el tiempo de la consulta y realizar un análisis más preciso.</textarea></label>
+                <div class="admin-editor-actions"><button type="button">Vista previa</button><button class="primary" type="button">Actualizar</button></div>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <p class="admin-disclaimer">El panel es una simulación visual. La estructura definitiva se ajustará a los campos y permisos aprobados para el proyecto.</p>
+      </div>
+    </section>
+
+    <section class="section contact reveal" id="contacto">
+      <div class="container contact-layout">
+        <div>
+          <p class="eyebrow">Contacto</p>
+          <h2 class="serif">Hablemos de su <em>situación.</em></h2>
+          <p class="contact-copy">
+            Envíe una descripción breve de su asunto. La información de esta demostración es ilustrativa y puede sustituirse por los datos reales del despacho.
+          </p>
+
+          <div class="contact-details">
+            <div><strong>WhatsApp</strong>+52 993 000 0000</div>
+            <div><strong>Correo</strong>contacto@bufetegp.com</div>
+            <div><strong>Ubicación</strong>Villahermosa, Tabasco</div>
+          </div>
+        </div>
+
+        <aside class="contact-card glass whatsapp-only-card package-essential-only" aria-label="Contacto directo por WhatsApp">
+          <span class="whatsapp-badge">Versión Esencial</span>
+          <h3>Contacto directo por WhatsApp</h3>
+          <p>Esta versión concentra la conversión en un canal directo y elimina el formulario para mantener una implementación más sencilla.</p>
+          <a class="submit-button whatsapp-button" href="https://wa.me/529930000000?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20una%20consulta." target="_blank" rel="noreferrer">
+            <span class="whatsapp-button-label">Abrir conversación en WhatsApp</span>
+            <span class="whatsapp-button-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="privacy-note">El número y mensaje inicial se configurarán con los datos definitivos del despacho.</p>
+        </aside>
+
+        <form class="contact-card glass package-professional-only" onsubmit="event.preventDefault(); alert('Demostración: en la versión final, esta solicitud se enviaría al despacho.');">
+          <h3>Solicitar una consulta</h3>
+          <p>Comparta sus datos y una descripción general. No incluya información sensible en este formulario de demostración.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Escriba su nombre" />
+            </div>
+
+            <div class="field">
+              <label for="telefono">Teléfono</label>
+              <input id="telefono" name="telefono" type="tel" autocomplete="tel" placeholder="Número de contacto" />
+            </div>
+
+            <div class="field">
+              <label for="mensaje">Descripción breve</label>
+              <textarea id="mensaje" name="mensaje" placeholder="¿Cómo podemos orientarle?"></textarea>
+            </div>
+
+            <button class="submit-button" type="submit">Enviar solicitud</button>
+          </div>
+
+          <div class="contact-alternative">
+            <span class="contact-alternative-label">O contacte de forma inmediata</span>
+            <a class="whatsapp-secondary" href="https://wa.me/529930000000?text=Hola%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20sobre%20una%20consulta." target="_blank" rel="noreferrer">
+              <span class="whatsapp-secondary-icon" aria-hidden="true">W</span>
+              <span>Escribir directamente por WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="privacy-note">Al enviar, acepta el tratamiento de sus datos conforme al aviso de privacidad.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio">
+          <span class="brand-mark">GP</span>
+          <span>BUFETE GP</span>
+        </a>
+        <p>Asesoría jurídica profesional con atención directa, claridad y seguimiento responsable.</p>
+      </div>
+
+      <div>
+        <h3>Navegación</h3>
+        <div class="footer-links">
+          <a href="#servicios">Servicios</a>
+          <a href="#despacho">El despacho</a>
+          <a href="#metodo">Método</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Información legal</h3>
+        <div class="footer-links">
+          <a href="#">Aviso de privacidad</a>
+          <a href="#">Términos de uso</a>
+          <a href="#">Datos de contacto</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© 2026 Bufete GP. Todos los derechos reservados.</span>
+      <span>Los textos y datos de esta propuesta son ilustrativos.</span>
+    </div>
+  </footer>
+
+
+  <aside class="package-switcher" aria-label="Comparador de versiones de la propuesta">
+    <button class="package-switcher-trigger glass" type="button" aria-expanded="true" aria-controls="package-switcher-panel">
+      <span class="package-trigger-icon" aria-hidden="true">⌘</span>
+      <span><small>Comparar propuesta</small><strong id="package-trigger-label">Profesional</strong></span>
+      <span class="package-trigger-chevron" aria-hidden="true">⌄</span>
+    </button>
+
+    <div class="package-switcher-panel glass" id="package-switcher-panel">
+      <div class="package-panel-top">
+        <div><small>Demo interactiva</small><strong>Vista por versión</strong></div>
+        <button class="package-panel-close" type="button" aria-label="Ocultar comparador">×</button>
+      </div>
+
+      <div class="package-tabs" role="tablist" aria-label="Versiones disponibles">
+        <button type="button" role="tab" data-package-option="essential" aria-selected="false"><span>Esencial</span><small>$5,600 MXN</small></button>
+        <button type="button" role="tab" data-package-option="professional" aria-selected="true"><span>Profesional</span><small>$7,600 MXN</small></button>
+        <button type="button" role="tab" data-package-option="auto" aria-selected="false"><span>Autoadministrable</span><small>$11,600 MXN</small></button>
+      </div>
+
+      <div class="package-current" aria-live="polite">
+        <div class="package-current-head"><span id="package-current-name">Versión Profesional</span><span id="package-current-tag">Recomendada</span></div>
+        <p id="package-current-description">Incluye formulario, publicaciones, analítica y efectos Liquid Glass animados.</p>
+        <div class="package-feature-list" id="package-feature-list">
+          <span>Formulario por correo</span><span>Publicaciones</span><span>Animación avanzada</span>
+        </div>
+      </div>
+
+      <p class="package-panel-note">El contenido cambia para representar el alcance visual de cada opción. Los datos continúan siendo ilustrativos.</p>
+    </div>
+  </aside>
+
+  <div class="demo-badge">Demo conceptual · Información ilustrativa</div>
+
+  <script>
+    const body = document.body;
+    const header = document.querySelector('.site-header');
+    const toggle = document.querySelector('.menu-toggle');
+    const mobileMenu = document.querySelector('.mobile-menu');
+
+    const updateHeaderState = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 24);
+    };
+
+    updateHeaderState();
+    window.addEventListener('scroll', updateHeaderState, { passive: true });
+
+    const setMenu = (open) => {
+      body.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      mobileMenu.setAttribute('aria-hidden', String(!open));
+    };
+
+    toggle.addEventListener('click', () => setMenu(!body.classList.contains('menu-open')));
+    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 1020) setMenu(false);
+    });
+
+
+    const packageCatalog = {
+      essential: {
+        trigger: 'Esencial',
+        name: 'Versión Esencial',
+        tag: 'Acceso directo',
+        description: 'Incluye inicio, servicios, despacho, contacto por WhatsApp, diseño responsive y SEO básico; sin formulario, publicaciones ni animaciones avanzadas.',
+        features: ['WhatsApp directo', 'SEO básico', 'Liquid Glass estático'],
+        focus: '#inicio'
+      },
+      professional: {
+        trigger: 'Profesional',
+        name: 'Versión Profesional',
+        tag: 'Recomendada',
+        description: 'Incluye contacto directo por WhatsApp, formulario por correo, publicaciones, analítica y efectos Liquid Glass animados.',
+        features: ['Formulario + WhatsApp', 'Publicaciones', 'Animación avanzada'],
+        focus: '#inicio'
+      },
+      auto: {
+        trigger: 'Autoadministrable',
+        name: 'Versión Autoadministrable',
+        tag: 'Con panel privado',
+        description: 'Añade a la versión Profesional un panel para editar servicios y publicar artículos sin modificar código.',
+        features: ['Todo Profesional', 'Panel de contenido', 'Edición sin código'],
+        focus: '#administracion'
+      }
+    };
+
+    const packageSwitcher = document.querySelector('.package-switcher');
+    const packagePanel = document.querySelector('.package-switcher-panel');
+    const packageTrigger = document.querySelector('.package-switcher-trigger');
+    const packageClose = document.querySelector('.package-panel-close');
+    const packageButtons = [...document.querySelectorAll('[data-package-option]')];
+    const packageTriggerLabel = document.querySelector('#package-trigger-label');
+    const packageCurrentName = document.querySelector('#package-current-name');
+    const packageCurrentTag = document.querySelector('#package-current-tag');
+    const packageCurrentDescription = document.querySelector('#package-current-description');
+    const packageFeatureList = document.querySelector('#package-feature-list');
+
+    const setPackagePanel = (open) => {
+      packageSwitcher.classList.toggle('is-collapsed', !open);
+      packageTrigger.setAttribute('aria-expanded', String(open));
+    };
+
+    const setPackage = (packageName, options = {}) => {
+      const config = packageCatalog[packageName] || packageCatalog.professional;
+      body.dataset.package = packageName;
+
+      packageButtons.forEach((button) => {
+        const selected = button.dataset.packageOption === packageName;
+        button.setAttribute('aria-selected', String(selected));
+        button.tabIndex = selected ? 0 : -1;
+      });
+
+      packageTriggerLabel.textContent = config.trigger;
+      packageCurrentName.textContent = config.name;
+      packageCurrentTag.textContent = config.tag;
+      packageCurrentDescription.textContent = config.description;
+      packageFeatureList.replaceChildren(...config.features.map((feature) => {
+        const chip = document.createElement('span');
+        chip.textContent = feature;
+        return chip;
+      }));
+
+      document.querySelectorAll('.mobile-menu a').forEach((link) => {
+        if (link.offsetParent === null && document.activeElement === link) link.blur();
+      });
+
+      if (options.scrollToFeature && packageName === 'auto') {
+        window.setTimeout(() => {
+          document.querySelector(config.focus)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    };
+
+    packageButtons.forEach((button) => {
+      button.addEventListener('click', () => setPackage(button.dataset.packageOption, { scrollToFeature: true }));
+      button.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const currentIndex = packageButtons.indexOf(button);
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const target = packageButtons[(currentIndex + direction + packageButtons.length) % packageButtons.length];
+        target.focus();
+        setPackage(target.dataset.packageOption);
+      });
+    });
+
+    packageClose.addEventListener('click', () => setPackagePanel(false));
+    packageTrigger.addEventListener('click', () => setPackagePanel(true));
+    setPackage('professional');
+    if (window.innerWidth <= 720) setPackagePanel(false);
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealItems = document.querySelectorAll('.reveal');
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      revealItems.forEach(item => item.classList.add('visible'));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      revealItems.forEach(item => observer.observe(item));
+    }
+
+    /*
+      Resplandor líquido:
+      - Se desplaza automáticamente por cada superficie de cristal.
+      - Cuando el cursor entra, el resplandor es atraído suavemente hacia él.
+      - Al salir, retoma su recorrido sin saltar a una posición fija.
+    */
+    if (!reducedMotion) {
+      const glassPanels = [...document.querySelectorAll('.glass')];
+      const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+      const glowStates = glassPanels.map((panel, index) => {
+        const state = {
+          panel,
+          currentX: 24,
+          currentY: 16,
+          pointerX: 50,
+          pointerY: 50,
+          hovering: false,
+          visible: true,
+          phase: index * 1.37
+        };
+
+        if (supportsHover) {
+          const updatePointerTarget = (event) => {
+            const rect = panel.getBoundingClientRect();
+            state.pointerX = clamp(((event.clientX - rect.left) / rect.width) * 100, 4, 96);
+            state.pointerY = clamp(((event.clientY - rect.top) / rect.height) * 100, 4, 96);
+          };
+
+          panel.addEventListener('pointerenter', (event) => {
+            state.hovering = true;
+            updatePointerTarget(event);
+          });
+
+          panel.addEventListener('pointermove', updatePointerTarget, { passive: true });
+          panel.addEventListener('pointerleave', () => { state.hovering = false; });
+          panel.addEventListener('pointercancel', () => { state.hovering = false; });
+        }
+
+        return state;
+      });
+
+      if ('IntersectionObserver' in window) {
+        const glowObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            const state = glowStates.find(item => item.panel === entry.target);
+            if (state) state.visible = entry.isIntersecting;
+          });
+        }, { rootMargin: '140px' });
+
+        glowStates.forEach(({ panel }) => glowObserver.observe(panel));
+      }
+
+      const animateGlow = (time) => {
+        glowStates.forEach((state) => {
+          if (!state.visible || body.dataset.package === 'essential') return;
+
+          /*
+            Dos ondas con velocidades distintas evitan una trayectoria mecánica
+            y hacen que el movimiento se sienta orgánico.
+          */
+          const autoX = 50
+            + Math.sin(time * 0.00028 + state.phase) * 29
+            + Math.sin(time * 0.00011 + state.phase * 0.63) * 7;
+
+          const autoY = 49
+            + Math.cos(time * 0.00023 + state.phase * 1.17) * 25
+            + Math.sin(time * 0.00014 + state.phase * 0.81) * 6;
+
+          const targetX = state.hovering ? state.pointerX : clamp(autoX, 8, 92);
+          const targetY = state.hovering ? state.pointerY : clamp(autoY, 8, 92);
+
+          /*
+            La atracción al cursor es más ágil que el recorrido automático,
+            pero continúa interpolándose para evitar cambios bruscos.
+          */
+          const easing = state.hovering ? 0.075 : 0.026;
+          state.currentX += (targetX - state.currentX) * easing;
+          state.currentY += (targetY - state.currentY) * easing;
+
+          state.panel.style.setProperty('--gx', `${state.currentX.toFixed(2)}%`);
+          state.panel.style.setProperty('--gy', `${state.currentY.toFixed(2)}%`);
+        });
+
+        requestAnimationFrame(animateGlow);
+      };
+
+      requestAnimationFrame(animateGlow);
+    }
+  </script>
+</body>
+</html>
